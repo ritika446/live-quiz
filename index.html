@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="QuestMaster - A premium, interactive, and beautifully designed trivia quiz game with powerups, timers, and explanations.">
+    <title>QuestMaster // Interactive Trivia Experience</title>
+    <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- ==========================================
+             SCREEN 1: DASHBOARD / HOME
+             ========================================== -->
+        <div id="home-screen" class="app-screen glass-panel active">
+            <div class="home-left-col">
+                <header class="screen-header-left">
+                    <h1 class="app-logo"><i class="lni lni-code-alt"></i> QuestMaster</h1>
+                    <p class="screen-subtitle">Test your knowledge. Rise through the ranks.</p>
+                </header>
+
+                <section class="profile-section">
+                    <h2 class="profile-title">Enter Nickname</h2>
+                    <div class="name-input-wrapper glow-cyan">
+                        <input type="text" id="username-input" placeholder="Enter your name..." maxlength="16" value="Explorer">
+                    </div>
+
+                    <h2 class="profile-title">Select Avatar</h2>
+                    <div id="avatar-grid" class="avatar-grid">
+                        <!-- Loaded via JS -->
+                    </div>
+                </section>
+
+                <div class="sound-toggle-bar">
+                    <button id="sound-toggle" class="btn-secondary btn-small-control"><i class="lni lni-volume-mute"></i> Mute</button>
+                </div>
+            </div>
+
+            <div class="home-right-col">
+                <section class="category-section">
+                    <h2 class="profile-title">Select Category</h2>
+                    <div id="category-grid" class="category-grid">
+                        <div class="category-card" data-category="dsa">
+                            <div class="category-icon"><i class="lni lni-code"></i></div>
+                            <div class="category-name">Data Structures</div>
+                            <div class="category-desc">Arrays, Trees, Graphs & Sorting</div>
+                        </div>
+                        <div class="category-card" data-category="os">
+                            <div class="category-icon"><i class="lni lni-cog"></i></div>
+                            <div class="category-name">Operating Systems</div>
+                            <div class="category-desc">Threads, Memory & Scheduling</div>
+                        </div>
+                        <div class="category-card" data-category="dbms">
+                            <div class="category-icon"><i class="lni lni-database"></i></div>
+                            <div class="category-name">DBMS</div>
+                            <div class="category-desc">SQL, Normalization & Indexing</div>
+                        </div>
+                        <div class="category-card" data-category="networks">
+                            <div class="category-icon"><i class="lni lni-world"></i></div>
+                            <div class="category-name">Computer Networks</div>
+                            <div class="category-desc">TCP/IP, Routing & DNS</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             SCREEN 2: QUIZ GAMEPLAY
+             ========================================== -->
+        <div id="quiz-screen" class="app-screen glass-panel" style="display: none;">
+            <div class="quiz-left-col">
+                <!-- Question & Answers options -->
+                <main class="question-container">
+                    <div id="question-text" class="question-card">
+                        Question text goes here?
+                    </div>
+                </main>
+
+                <section id="options-container" class="options-container">
+                    <!-- Option cards loaded via JS -->
+                </section>
+            </div>
+
+            <div class="quiz-right-col">
+                <header class="quiz-header-bar">
+                    <div class="question-tracker">
+                        Question <span id="current-question-num" class="tracker-highlight">1</span> of <span id="total-questions-num">5</span>
+                    </div>
+                    <div class="score-tracker">
+                        Score: <span id="live-score" class="score-highlight">0</span>
+                    </div>
+                </header>
+
+                <!-- Radial Timer -->
+                <div class="timer-container">
+                    <div class="timer-wrapper">
+                        <svg>
+                            <circle class="timer-track" cx="40" cy="40" r="35"></circle>
+                            <circle id="timer-svg-circle" class="timer-progress" cx="40" cy="40" r="35"></circle>
+                        </svg>
+                        <div id="timer-val" class="timer-text">15</div>
+                    </div>
+                </div>
+
+                <!-- Lifelines -->
+                <section class="lifelines-container">
+                    <button id="lifeline-50-50" class="btn-lifeline" title="Eliminate two wrong options">
+                        <i class="lni lni-contrast"></i> 50:50
+                    </button>
+                    <button id="lifeline-extra-time" class="btn-lifeline" title="Add 15 seconds to timer">
+                        <i class="lni lni-timer"></i> +15s
+                    </button>
+                    <button id="lifeline-skip" class="btn-lifeline" title="Skip to next question">
+                        <i class="lni lni-forward"></i> Skip
+                    </button>
+                </section>
+
+                <!-- Slide-up answer description / Explanation -->
+                <section id="explanation-panel" class="explanation-panel">
+                    <div class="explanation-header">
+                        <div id="explanation-result-text"></div>
+                    </div>
+                    <div id="explanation-body-text" class="explanation-body">
+                        Explanation text goes here...
+                    </div>
+                </section>
+
+                <footer class="quiz-action-bar">
+                    <button id="btn-next-question" class="btn-primary btn-game-next" style="display: none;">Next Question <i class="lni lni-chevron-right"></i></button>
+                </footer>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             SCREEN 3: RESULTS SUMMARY
+             ========================================== -->
+        <div id="results-screen" class="app-screen glass-panel" style="display: none;">
+            <header class="screen-header">
+                <h1 class="app-logo"><i class="lni lni-trophy"></i> Quiz Complete</h1>
+            </header>
+
+            <main class="results-container">
+                <div id="summary-avatar" class="results-profile-pic"><i class="lni lni-user"></i></div>
+                <h2 id="summary-name" class="results-username">Explorer</h2>
+                <p id="summary-message" class="results-message">Outstanding job! You've mastered this quiz!</p>
+
+                <!-- Statistics cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span id="summary-score-value" class="stat-value stat-value-score">0 / 0</span>
+                        <span class="stat-label">Final Score</span>
+                    </div>
+                    <div class="stat-card">
+                        <span id="summary-accuracy" class="stat-value stat-value-accuracy">0%</span>
+                        <span class="stat-label">Accuracy</span>
+                    </div>
+                </div>
+
+                <div class="accuracy-progress-bar">
+                    <div id="summary-accuracy-fill" class="accuracy-progress-fill"></div>
+                </div>
+
+                <!-- Navigation options -->
+                <div class="results-actions">
+                    <button id="btn-generate-cert" class="btn-primary">Claim Certificate <i class="lni lni-certificate"></i></button>
+                    <button id="btn-restart" class="btn-secondary">Play Again <i class="lni lni-reload"></i></button>
+                    <button id="btn-review-answers" class="btn-secondary">Review Answers <i class="lni lni-write"></i></button>
+                    <button id="btn-home-results" class="btn-secondary">Back to Dashboard <i class="lni lni-home"></i></button>
+                </div>
+
+                <!-- High Scores / Leaderboard -->
+                <section class="mini-leaderboard">
+                    <h3 class="leaderboard-title"><i class="lni lni-crown"></i> Global Leaderboard</h3>
+                    <div id="leaderboard-list" class="leaderboard-list">
+                        <!-- Loaded dynamically from LocalStorage -->
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- ==========================================
+             SCREEN 4: REVIEW ANSWERS
+             ========================================== -->
+        <div id="review-screen" class="app-screen glass-panel" style="display: none;">
+            <header class="review-header-bar">
+                <h2 class="review-title">Review Answers</h2>
+                <button id="btn-close-review" class="btn-secondary btn-small-control">Close <i class="lni lni-close"></i></button>
+            </header>
+
+            <main id="review-list-container" class="review-list-container">
+                <!-- Dynamic cards with questions, choices and explanations -->
+            </main>
+        </div>
+
+    </div>
+
+    <!-- Certificate Modal -->
+    <div id="cert-modal" class="modal-overlay" style="display: none;">
+        <div class="cert-modal-content glass-panel animate-slide-up">
+            <button id="btn-close-cert" class="btn-close-modal"><i class="lni lni-close"></i></button>
+            <div id="certificate-print-area" class="certificate-container">
+                <div class="cert-border-outer">
+                    <div class="cert-border-inner">
+                        <div class="cert-header">QuestMaster Academy</div>
+                        <div class="cert-title">Certificate Of Achievement</div>
+                        <div class="cert-award">This is proudly presented to</div>
+                        <div id="cert-user-name" class="cert-recipient">[User Name]</div>
+                        <div class="cert-text">for demonstrating outstanding proficiency in</div>
+                        <div id="cert-category-name" class="cert-subject">[Category Subject]</div>
+                        <div class="cert-achievement">Completed with a final score of <span id="cert-score-val">5/5</span> (<span id="cert-percent-val">100%</span>)</div>
+                        <div class="cert-footer">
+                            <div class="cert-sign">
+                                <span class="sign-line">QuestMaster Engine</span>
+                                <span class="sign-label">Authorized Signature</span>
+                            </div>
+                            <div class="cert-seal">
+                                <div class="seal-outer">
+                                    <div class="seal-inner">CSE</div>
+                                </div>
+                                <span class="seal-label">Verified</span>
+                            </div>
+                            <div class="cert-date">
+                                <span id="cert-date-val" class="date-line">06/01/2026</span>
+                                <span class="date-label">Date Issued</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button id="btn-print-cert" class="btn-primary">Print / Save as PDF <i class="lni lni-printer"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="project-footer">Made with ❤️ by Ritika_Shivani</div>
+
+    <script src="app.js"></script>
+</body>
+</html>
